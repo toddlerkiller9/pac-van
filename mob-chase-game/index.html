@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mob Boss Chase</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="ui">
+        <div id="health-bar-container">
+            <div id="health-bar"></div>
+        </div>
+        <div id="score">Distance: 0m</div>
+    </div>
+
+    <div id="game-over" class="hidden">
+        <h1>WASTED</h1>
+        <p>You got busted!</p>
+        <button id="restart-btn">Try Again</button>
+    </div>
+    
+    <div id="win-screen" class="hidden">
+        <h1>BOSS CAUGHT!</h1>
+        <p>You took down the mob leader!</p>
+        <button id="win-restart-btn">Play Again</button>
+    </div>
+
+    <!-- Import Three.js via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

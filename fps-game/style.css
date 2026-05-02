@@ -1,0 +1,372 @@
+:root {
+    --primary: #ff0055;
+    --secondary: #00f0ff;
+    --bg-dark: rgba(10, 10, 15, 0.85);
+    --text-main: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.6);
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #050505;
+    font-family: 'Inter', sans-serif;
+    user-select: none;
+}
+
+canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* UI Layer */
+#ui-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Crosshair */
+#crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+}
+
+.ch-line {
+    position: absolute;
+    background-color: white;
+    box-shadow: 0 0 2px black;
+    transition: all 0.05s;
+}
+
+.ch-line.top { top: -8px; left: 9px; width: 2px; height: 8px; }
+.ch-line.bottom { bottom: -8px; left: 9px; width: 2px; height: 8px; }
+.ch-line.left { left: -8px; top: 9px; width: 8px; height: 2px; }
+.ch-line.right { right: -8px; top: 9px; width: 8px; height: 2px; }
+
+/* Hitmarker */
+#hitmarker {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 16px;
+    height: 16px;
+    opacity: 0;
+}
+#hitmarker::before, #hitmarker::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 2px;
+    background-color: white;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+#hitmarker::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.hit {
+    animation: hitAnim 0.2s ease-out;
+}
+.kill-hit::before, .kill-hit::after {
+    background-color: var(--primary) !important;
+}
+
+@keyframes hitAnim {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.5); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
+}
+
+/* Damage Overlay */
+#damage-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: inset 0 0 100px rgba(255, 0, 0, 0);
+    transition: box-shadow 0.1s ease-out;
+}
+.taking-damage {
+    box-shadow: inset 0 0 150px rgba(255, 0, 0, 0.6) !important;
+}
+
+/* HUD Top */
+#hud-top {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    text-align: right;
+}
+
+#score {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--text-main);
+    text-shadow: 1px 1px 2px black;
+    letter-spacing: 1px;
+}
+
+#killfeed {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.kill-feed-item {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 5px 15px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    border-left: 3px solid var(--primary);
+    animation: slideInRight 0.2s ease-out, fadeOut 0.5s ease-in 2.5s forwards;
+}
+
+@keyframes slideInRight {
+    from { transform: translateX(20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeOut {
+    to { opacity: 0; visibility: hidden; }
+}
+
+/* HUD Bottom */
+#hud-bottom {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Health */
+#health-container {
+    width: 250px;
+    height: 30px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+}
+
+#health-bar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #00ff88, #00b3ff);
+    transition: width 0.1s linear, background-color 0.2s;
+}
+
+#health-text {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    font-weight: 900;
+    font-size: 16px;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+}
+
+/* Dash */
+#dash-cooldown {
+    width: 180px;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+#dash-bar {
+    width: 100%;
+    height: 100%;
+    background: var(--secondary);
+    transition: width 0.1s linear;
+}
+
+#dash-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: 700;
+    font-size: 12px;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+    white-space: nowrap;
+}
+
+/* Weapons */
+#weapon-hud {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.weapon {
+    padding: 8px 15px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: var(--text-dim);
+    font-weight: 700;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.weapon.active {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: white;
+    color: white;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Menus */
+#blocker {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(20,20,25,0.8) 0%, rgba(5,5,10,0.95) 100%);
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+}
+
+#instructions {
+    text-align: center;
+    cursor: pointer;
+}
+
+.title {
+    font-size: 72px;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 2px white;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    margin: 0 0 10px 0;
+    letter-spacing: 4px;
+}
+
+.subtitle {
+    color: var(--text-dim);
+    font-size: 20px;
+    margin-bottom: 40px;
+    font-weight: 400;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
+
+.controls-guide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px 30px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px 30px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.controls-guide p {
+    color: var(--text-dim);
+    margin: 0;
+    font-size: 14px;
+}
+
+.controls-guide span {
+    color: white;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-right: 10px;
+    display: inline-block;
+    min-width: 40px;
+    text-align: center;
+}
+
+#game-over {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(10, 0, 0, 0.9);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+#game-over h1 {
+    font-size: 80px;
+    font-weight: 900;
+    color: var(--primary);
+    margin: 0 0 20px 0;
+    text-shadow: 0 0 20px rgba(255, 0, 85, 0.5);
+    letter-spacing: 2px;
+}
+
+#game-over p {
+    font-size: 24px;
+    color: white;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+.hidden {
+    display: none !important;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 20px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 900;
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    cursor: pointer;
+    transition: all 0.2s;
+    pointer-events: auto;
+    letter-spacing: 2px;
+}
+
+button:hover {
+    background: white;
+    color: black;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(1px);
+}

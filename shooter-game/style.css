@@ -1,0 +1,88 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #050505;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    overflow: hidden;
+    user-select: none;
+}
+
+canvas {
+    display: block;
+}
+
+#ui-layer {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+    pointer-events: none;
+}
+
+#score-container {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+}
+
+#game-over-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.85);
+    z-index: 100;
+    backdrop-filter: blur(5px);
+}
+
+#game-over-screen.hidden {
+    display: none;
+}
+
+.glitch-text {
+    font-size: 80px;
+    font-weight: 900;
+    color: #ff0055;
+    text-shadow: 0 0 20px #ff0055, 4px 4px 0px rgba(0,255,255,0.5), -4px -4px 0px rgba(255,0,255,0.5);
+    margin-bottom: 20px;
+    letter-spacing: 5px;
+}
+
+#game-over-screen p {
+    font-size: 32px;
+    margin-bottom: 40px;
+    text-shadow: 0 0 10px #fff;
+}
+
+#restart-btn {
+    padding: 15px 40px;
+    font-size: 24px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    background: transparent;
+    color: #00ffff;
+    border: 3px solid #00ffff;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #00ffff inset, 0 0 20px #00ffff;
+    transition: all 0.2s ease-in-out;
+    text-transform: uppercase;
+}
+
+#restart-btn:hover {
+    background: #00ffff;
+    color: #000;
+    box-shadow: 0 0 30px #00ffff inset, 0 0 40px #00ffff;
+    transform: scale(1.05);
+}

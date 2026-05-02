@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rivals Arena</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="error-log" style="position:absolute; top:0; left:0; z-index:9999; color:red; background:white; font-size:12px;"></div>
+    <script>
+        window.onerror = function(message, source, lineno, colno, error) {
+            document.getElementById('error-log').innerHTML += message + ' at ' + source + ':' + lineno + '<br>';
+        };
+    </script>
+    
+    <div id="ui-layer">
+        <div id="crosshair">
+            <div class="ch-line top"></div>
+            <div class="ch-line bottom"></div>
+            <div class="ch-line left"></div>
+            <div class="ch-line right"></div>
+            <div id="hitmarker"></div>
+        </div>
+        
+        <div id="damage-overlay"></div>
+
+        <div id="hud-top">
+            <div id="score">KILLS: <span id="kill-count">0</span></div>
+            <div id="killfeed"></div>
+        </div>
+
+        <div id="hud-bottom">
+            <div id="health-container">
+                <div id="health-bar"></div>
+                <div id="health-text">100 HP</div>
+            </div>
+            
+            <div id="dash-cooldown">
+                <div id="dash-bar"></div>
+                <div id="dash-text">DASH [SHIFT]</div>
+            </div>
+
+            <div id="weapon-hud">
+                <div class="weapon active" id="wpn-1">1: RIFLE</div>
+                <div class="weapon" id="wpn-2">2: REVOLVER</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="blocker">
+        <div id="instructions">
+            <h1 class="title">RIVALS ARENA</h1>
+            <p class="subtitle">Click to Enter</p>
+            <div class="controls-guide">
+                <p><span>WASD</span> Move</p>
+                <p><span>SPACE</span> Jump</p>
+                <p><span>SHIFT</span> Dash</p>
+                <p><span>1 / 2</span> Switch Weapons</p>
+                <p><span>CLICK</span> Shoot</p>
+            </div>
+        </div>
+    </div>
+    
+    <div id="game-over" class="hidden">
+        <h1>ELIMINATED</h1>
+        <p>Total Kills: <span id="final-score">0</span></p>
+        <button id="restart-btn">DEPLOY</button>
+    </div>
+
+    <!-- Import Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/PointerLockControls.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
